@@ -1,725 +1,177 @@
+
 <!DOCTYPE html>
-
 <html lang="ru">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
-<title>Mirzayeva Nafisa | Stom Service</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mirzayeva Nafisa Stom Service</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
-
 :root {
-
-  --ivory: #F6F0E6;
-
-  --burgundy: #702B3A;
-
-  --gold: #C5A36A;
-
-  --cream: #FFFCF7;
-
-  --text: #392D2C;
-
-  --muted: #897C70;
-
+  --cream:#F6F0E6;
+  --burgundy:#702B3A;
+  --gold:#C5A36A;
+  --ink:#34272A;
 }
-
-* {
-
-  box-sizing: border-box;
-
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:22px 17px 35px;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
 }
-
-body {
-
-  margin: 0;
-
-  background: var(--ivory);
-
-  color: var(--text);
-
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-
+header{text-align:center;padding:25px 5px 22px}
+.logo{
+  width:62px;height:62px;border:1px solid var(--gold);
+  border-radius:50%;display:grid;place-items:center;
+  margin:auto;color:var(--burgundy);font-family:Georgia;
+  font-size:24px;
 }
-
-header {
-
-  background: var(--burgundy);
-
-  color: white;
-
-  padding: 28px 18px 32px;
-
-  text-align: center;
-
-  border-radius: 0 0 28px 28px;
-
+h1{font-family:Georgia,serif;color:var(--burgundy);
+font-size:25px;line-height:1.2;margin:17px 0 7px}
+.subtitle{font-size:12px;letter-spacing:2px;color:#92775E}
+.card{
+  background:#fffdf9;border:1px solid #e8dccb;
+  border-radius:18px;padding:20px;margin:15px 0;
 }
-
-.logo {
-
-  width: 70px;
-
-  height: 70px;
-
-  margin: auto;
-
-  border: 1px solid var(--gold);
-
-  border-radius: 50%;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  font-family: Georgia, serif;
-
-  font-size: 25px;
-
-  color: var(--gold);
-
+h2{font-family:Georgia,serif;color:var(--burgundy);font-size:22px}
+p{line-height:1.5}
+label{display:block;font-size:13px;margin:15px 0 7px}
+input,select,textarea{
+  width:100%;padding:14px;border:1px solid #dfd1c2;
+  border-radius:10px;background:white;font-size:15px;
+  color:var(--ink);
 }
-
-header h1 {
-
-  font-family: Georgia, serif;
-
-  font-size: 23px;
-
-  letter-spacing: 1px;
-
-  margin: 15px 0 5px;
-
+button{
+  width:100%;border:0;border-radius:12px;padding:15px;
+  background:var(--burgundy);color:white;font-size:15px;
+  margin-top:16px;
 }
-
-header p {
-
-  color: #E8D7BD;
-
-  font-size: 11px;
-
-  letter-spacing: 3px;
-
-  margin: 0;
-
-}
-
-main {
-
-  padding: 22px 17px 110px;
-
-  min-height: 65vh;
-
-}
-
-.welcome {
-
-  font-family: Georgia, serif;
-
-  font-size: 25px;
-
-  color: var(--burgundy);
-
-  text-align: center;
-
-  line-height: 1.35;
-
-  margin: 8px 0;
-
-}
-
-.subtitle {
-
-  text-align: center;
-
-  color: var(--muted);
-
-  font-size: 14px;
-
-  line-height: 1.6;
-
-  margin: 10px 0 25px;
-
-}
-
-.section-title {
-
-  font-family: Georgia, serif;
-
-  font-size: 21px;
-
-  color: var(--burgundy);
-
-  margin: 25px 0 15px;
-
-}
-
-.grid {
-
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-
-  gap: 12px;
-
-}
-
-.item {
-
-  background: var(--cream);
-
-  border: 1px solid #E4D3B8;
-
-  border-radius: 18px;
-
-  padding: 20px 8px;
-
-  text-align: center;
-
-  color: var(--burgundy);
-
-  box-shadow: 0 4px 12px #702b3a0c;
-
-  cursor: pointer;
-
-  transition: .2s;
-
-}
-
-.item:active {
-
-  transform: scale(.97);
-
-}
-
-.item .emoji {
-
-  font-size: 29px;
-
-}
-
-.item strong {
-
-  display: block;
-
-  font-size: 14px;
-
-  margin-top: 10px;
-
-}
-
-.banner {
-
-  margin-top: 24px;
-
-  background: var(--burgundy);
-
-  color: white;
-
-  border-radius: 19px;
-
-  padding: 23px 17px;
-
-  text-align: center;
-
-}
-
-.banner h3 {
-
-  font-family: Georgia, serif;
-
-  font-size: 21px;
-
-  margin: 0 0 9px;
-
-}
-
-.banner p {
-
-  color: #EBDCC9;
-
-  font-size: 13px;
-
-  line-height: 1.5;
-
-}
-
-.gold-button {
-
-  border: 0;
-
-  background: var(--gold);
-
-  color: #392D2C;
-
-  border-radius: 12px;
-
-  padding: 14px 22px;
-
-  font-size: 14px;
-
-  font-weight: 600;
-
-  margin-top: 8px;
-
-  cursor: pointer;
-
-}
-
-.card {
-
-  background: var(--cream);
-
-  border: 1px solid #E4D3B8;
-
-  border-radius: 16px;
-
-  padding: 18px;
-
-  margin-bottom: 12px;
-
-}
-
-.card h3 {
-
-  color: var(--burgundy);
-
-  margin: 0 0 8px;
-
-  font-family: Georgia, serif;
-
-}
-
-.card p {
-
-  font-size: 14px;
-
-  color: var(--muted);
-
-  line-height: 1.5;
-
-  margin: 0;
-
-}
-
-.back-button {
-
-  background: var(--burgundy);
-
-  color: white;
-
-  border: none;
-
-  border-radius: 12px;
-
-  padding: 14px;
-
-  width: 100%;
-
-  font-size: 14px;
-
-  margin-top: 18px;
-
-}
-
-footer {
-
-  position: fixed;
-
-  bottom: 0;
-
-  left: 0;
-
-  right: 0;
-
-  display: flex;
-
-  justify-content: space-around;
-
-  background: var(--cream);
-
-  border-top: 1px solid #E5D8C6;
-
-  padding: 11px 3px calc(11px + env(safe-area-inset-bottom));
-
-}
-
-footer button {
-
-  border: none;
-
-  background: transparent;
-
-  color: var(--burgundy);
-
-  font-size: 11px;
-
-  cursor: pointer;
-
-}
-
-footer span {
-
-  display: block;
-
-  font-size: 21px;
-
-  margin-bottom: 4px;
-
-}
-
-footer button:active {
-
-  opacity: .6;
-
-}
-
-.hidden {
-
-  display: none;
-
-}
-
+button:active{opacity:.8}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav button{margin:0;background:#fffdf9;color:var(--burgundy);
+border:1px solid var(--gold)}
+.note{font-size:12px;color:#88766b;text-align:center}
+.hidden{display:none}
 </style>
-
 </head>
-
 <body>
 
 <header>
-
   <div class="logo">MN</div>
-
   <h1>MIRZAYEVA NAFISA</h1>
-
-  <p>STOM SERVICE</p>
-
+  <div class="subtitle">STOM SERVICE</div>
+  <p>Забота о здоровье и красоте вашей улыбки</p>
 </header>
 
-<main>
-
-<div id="homePage">
-
-  <h2 class="welcome">
-
-    Ваша улыбка — наша забота ♡
-
-  </h2>
-
-  <p class="subtitle">
-
-    Добро пожаловать!<br>
-
-    Мы заботимся о здоровье и красоте вашей улыбки.
-
-  </p>
-
-  <h2 class="section-title">Главное меню</h2>
-
-  <div class="grid">
-
-    <div class="item" onclick="showPage('appointment')">
-
-      <div class="emoji">📅</div>
-
-      <strong>Запись на приём</strong>
-
-    </div>
-
-    <div class="item" onclick="showPage('services')">
-
-      <div class="emoji">🦷</div>
-
-      <strong>Наши услуги</strong>
-
-    </div>
-
-    <div class="item" onclick="showPage('prices')">
-
-      <div class="emoji">💎</div>
-
-      <strong>Прайс-лист</strong>
-
-    </div>
-
-    <div class="item" onclick="showPage('doctors')">
-
-      <div class="emoji">👩‍⚕️</div>
-
-      <strong>Наши врачи</strong>
-
-    </div>
-
-    <div class="item" onclick="showPage('offers')">
-
-      <div class="emoji">🎁</div>
-
-      <strong>Акции</strong>
-
-    </div>
-
-    <div class="item" onclick="showPage('contacts')">
-
-      <div class="emoji">📍</div>
-
-      <strong>Контакты</strong>
-
-    </div>
-
-  </div>
-
-  <div class="banner">
-
-    <h3>Здоровая улыбка начинается здесь!</h3>
-
-    <p>Подарите себе уверенность и заботу о здоровье зубов.</p>
-
-    <button class="gold-button" onclick="showPage('appointment')">
-
-      Записаться →
-
-    </button>
-
-  </div>
-
+<div class="card">
+  <h2>Добро пожаловать!</h2>
+  <p>Современная стоматологическая помощь с заботой о каждом пациенте.</p>
+  <button onclick="show('booking')">Записаться на приём</button>
 </div>
 
-<div id="otherPage" class="hidden">
-
-  <h2 class="welcome" id="pageTitle"></h2>
-
-  <p class="subtitle" id="pageDescription"></p>
-
-  <div id="pageContent"></div>
-
-  <button class="back-button" onclick="home()">
-
-    ← Вернуться на главную
-
-  </button>
-
+<div class="card" id="home">
+  <h2>Наши услуги</h2>
+  <div class="nav">
+    <button onclick="show('booking')">Терапия</button>
+    <button onclick="show('booking')">Ортопедия</button>
+    <button onclick="show('booking')">Хирургия</button>
+    <button onclick="show('prices')">Прайс-лист</button>
+  </div>
 </div>
 
-</main>
+<div class="card hidden" id="booking">
+  <h2>Запись на приём</h2>
+  <p>Заполните форму, и администратор свяжется с вами.</p>
 
-<footer>
+  <form id="bookingForm">
+    <label>Ваше имя</label>
+    <input id="name" type="text" placeholder="Введите имя" required>
 
-  <button onclick="home()">
+    <label>Номер телефона</label>
+    <input id="phone" type="tel" placeholder="+998" required>
 
-    <span>⌂</span>Главная
+    <label>Выберите услугу</label>
+    <select id="service" required>
+      <option value="">Выберите услугу</option>
+      <option>Терапия</option>
+      <option>Ортопедия</option>
+      <option>Хирургия</option>
+      <option>Консультация</option>
+    </select>
 
-  </button>
+    <label>Желаемая дата</label>
+    <input id="date" type="date" required>
 
-  <button onclick="showPage('services')">
+    <label>Удобное время</label>
+    <select id="time" required>
+      <option value="">Выберите время</option>
+      <option>09:00–11:00</option>
+      <option>11:00–13:00</option>
+      <option>14:00–16:00</option>
+      <option>16:00–18:00</option>
+    </select>
 
-    <span>🦷</span>Услуги
+    <label>Комментарий (необязательно)</label>
+    <textarea id="comment" rows="3" placeholder="Дополнительная информация"></textarea>
 
-  </button>
+    <button type="submit">Отправить заявку</button>
+  </form>
+  <p class="note">Отправка заявки ещё не подключена к администратору. После заполнения мы добавим передачу заявок в Telegram.</p>
+  <button onclick="show('home')">Назад</button>
+</div>
 
-  <button onclick="showPage('appointment')">
-
-    <span>📅</span>Запись
-
-  </button>
-
-  <button onclick="showPage('contacts')">
-
-    <span>♙</span>Контакты
-
-  </button>
-
-</footer>
+<div class="card hidden" id="prices">
+  <h2>Прайс-лист</h2>
+  <p><b>ТЕРАПИЯ</b><br>
+  Эндодонтия — 150 000–200 000 сум<br>
+  Рэндолонтия — 200 000–250 000 сум<br>
+  Пломбирование — 150 000–350 000 сум<br>
+  Профессиональная чистка — 300 000 сум</p>
+  <p><b>ОРТОПЕДИЯ</b><br>
+  Металлокерамика — 450 000 сум<br>
+  Диоксид циркония — 1 200 000 сум<br>
+  Протезы — от 1 500 000 сум</p>
+  <p><b>ХИРУРГИЯ</b><br>
+  Удаление зуба — 100 000 сум<br>
+  Сложное удаление — 300 000 сум<br>
+  Зуб мудрости — от 300 000 сум</p>
+  <p class="note">Уважаемые пациенты, наша клиника в долг не работает!</p>
+  <button onclick="show('home')">Назад</button>
+</div>
 
 <script>
-
-const tg = window.Telegram?.WebApp;
-
-tg?.ready();
-
-tg?.expand();
-
-const pages = {
-
-  appointment: {
-
-    title: "Запись на приём",
-
-    description: "Мы будем рады позаботиться о вашей улыбке.",
-
-    content: `
-
-      <div class="card">
-
-        <h3>Онлайн-запись</h3>
-
-        <p>Здесь будет форма выбора услуги, врача, даты и времени.</p>
-
-      </div>
-
-    `
-
-  },
-
-  services: {
-
-    title: "Наши услуги",
-
-    description: "Комплексная забота о здоровье ваших зубов.",
-
-    content: `
-
-      <div class="card"><h3>🦷 Лечение зубов</h3><p>Терапевтическая стоматология.</p></div>
-
-      <div class="card"><h3>✨ Профессиональная чистка</h3><p>Гигиена и профилактика.</p></div>
-
-      <div class="card"><h3>💎 Эстетическая стоматология</h3><p>Уход за красотой улыбки.</p></div>
-
-      <div class="card"><h3>😁 Ортодонтия</h3><p>Исправление прикуса.</p></div>
-
-      <div class="card"><h3>👶 Детская стоматология</h3><p>Забота о детских улыбках.</p></div>
-
-    `
-
-  },
-
-  prices: {
-
-    title: "Прайс-лист",
-
-    description: "Стоимость услуг уточняется в клинике.",
-
-    content: `
-
-      <div class="card">
-
-        <h3>Наши цены</h3>
-
-        <p>Актуальный список цен будет добавлен после получения прайса клиники.</p>
-
-      </div>
-
-    `
-
-  },
-
-  doctors: {
-
-    title: "Наши врачи",
-
-    description: "Профессионализм и забота о каждом пациенте.",
-
-    content: `
-
-      <div class="card">
-
-        <h3>Команда специалистов</h3>
-
-        <p>Здесь появятся фотографии, имена и специализации врачей.</p>
-
-      </div>
-
-    `
-
-  },
-
-  offers: {
-
-    title: "Акции и предложения",
-
-    description: "Специальные предложения нашей клиники.",
-
-    content: `
-
-      <div class="card">
-
-        <h3>Наши акции</h3>
-
-        <p>Информация об актуальных предложениях скоро появится.</p>
-
-      </div>
-
-    `
-
-  },
-
-  contacts: {
-
-    title: "Контакты",
-
-    description: "Будем рады ответить на ваши вопросы.",
-
-    content: `
-
-      <div class="card">
-
-        <h3>📍 Адрес клиники</h3>
-
-        <p>Адрес будет добавлен.</p>
-
-      </div>
-
-      <div class="card">
-
-        <h3>☎️ Телефон</h3>
-
-        <p>Номер телефона будет добавлен.</p>
-
-      </div>
-
-      <div class="card">
-
-        <h3>💬 Связь с администратором</h3>
-
-        <p>Контакт администратора будет добавлен.</p>
-
-      </div>
-
-    `
-
+function show(id){
+  document.querySelectorAll('.card').forEach(el=>{
+    if(el.id==='booking'||el.id==='prices') el.classList.add('hidden');
+  });
+  if(id==='booking'||id==='prices'){
+    document.getElementById(id).classList.remove('hidden');
   }
-
-};
-
-function home() {
-
-  document.getElementById("homePage").classList.remove("hidden");
-
-  document.getElementById("otherPage").classList.add("hidden");
-
-  window.scrollTo(0, 0);
-
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-
-function showPage(page) {
-
-  const data = pages[page];
-
-  if (!data) return;
-
-  document.getElementById("homePage").classList.add("hidden");
-
-  document.getElementById("otherPage").classList.remove("hidden");
-
-  document.getElementById("pageTitle").textContent = data.title;
-
-  document.getElementById("pageDescription").textContent = data.description;
-
-  document.getElementById("pageContent").innerHTML = data.content;
-
-  window.scrollTo(0, 0);
-
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const data={
+    name:document.getElementById('name').value,
+    phone:document.getElementById('phone').value,
+    service:document.getElementById('service').value,
+    date:document.getElementById('date').value,
+    time:document.getElementById('time').value,
+    comment:document.getElementById('comment').value
+  };
+  const message=`Заявка на приём\nИмя: ${data.name}\nТелефон: ${data.phone}\nУслуга: ${data.service}\nДата: ${data.date}\nВремя: ${data.time}\nКомментарий: ${data.comment}`;
+  if(window.Telegram && Telegram.WebApp){
+    Telegram.WebApp.showAlert('Форма заполнена. Передача заявки администратору пока не подключена.');
+  }else{
+    alert('Форма заполнена. Передача заявки пока не подключена.');
+  }
+});
+if(window.Telegram && Telegram.WebApp){
+  Telegram.WebApp.ready();
+  Telegram.WebApp.expand();
 }
-
 </script>
-
 </body>
-
 </html>
